@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:">
+<title>E-Mail-Akademie A2 – Tests zum Üben</title>
+<style>
+  :root{--navy:#1B3556;--orange:#D86F00;--green:#2E7D32;--greenbg:#EAF5EA;--bluebg:#EEF2F8;--red:#B3261E;--redbg:#FBECEA;--grey:#5A6577;--line:#D6DEEA}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#1d2433;background:#f6f8fb;font-size:18px;line-height:1.45}
+  header{background:var(--navy);color:#fff;padding:14px 18px}
+  header .series{font-size:12px;letter-spacing:.08em;font-weight:700;opacity:.85}
+  header h1{margin:2px 0 0;font-size:21px}
+  main{max-width:640px;margin:0 auto;padding:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+  .pill{display:inline-block;font-size:13px;font-weight:700;color:#fff;padding:2px 8px;border-radius:4px}
+  .p-blue{background:var(--navy)}.p-green{background:var(--green)}.p-orange{background:var(--orange)}.p-red{background:var(--red)}
+  .note{background:var(--bluebg);border-left:6px solid var(--navy);border-radius:8px;padding:12px 14px;font-size:16px}
+  .task{background:#FFF3E3;border-left:6px solid var(--orange);border-radius:8px;padding:12px 14px;margin:10px 0}
+  button{font:inherit;cursor:pointer}
+  .chap{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;color:inherit}
+  .chap .num{flex:0 0 44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px}
+  .chap .t{flex:1}.chap .t b{display:block}.chap .t small{color:var(--grey)}
+  .chap .score{font-weight:700;font-size:15px;color:var(--grey);white-space:nowrap}
+  .chap .score.ok{color:var(--green)}
+  .q{font-size:20px;font-weight:700;color:var(--navy);margin:8px 0 14px}
+  .opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px;color:inherit}
+  .opt .l{display:inline-block;width:28px;font-weight:700;color:var(--grey)}
+  .opt.right{border-color:var(--green);background:var(--greenbg)}
+  .opt.wrong{border-color:var(--red);background:var(--redbg)}
+  .opt:disabled{cursor:default;color:inherit}
+  .fb{border-radius:10px;padding:12px 14px;margin:6px 0 12px;font-weight:700}
+  .fb.ok{background:var(--greenbg);color:var(--green)}.fb.no{background:var(--redbg);color:var(--red)}
+  .main{display:block;width:100%;background:var(--green);color:#fff;border:0;border-radius:10px;padding:15px;font-weight:700;font-size:18px;margin-top:6px}
+  .sec{display:block;width:100%;background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:10px;padding:13px;font-weight:700;margin-top:10px}
+  .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:var(--green)}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:var(--grey)}
+  .link{background:none;border:0;color:var(--navy);text-decoration:underline;padding:0;font-size:15px}
+  .big{font-size:44px;font-weight:700;color:var(--navy);text-align:center;margin:8px 0}
+  .check label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #eef1f6}
+  .check input{width:22px;height:22px;margin-top:2px;flex:0 0 22px}
+  .timer{font-size:40px;font-weight:700;text-align:center;color:var(--navy);margin:6px 0}
+  textarea{width:100%;min-height:220px;font:inherit;font-size:17px;padding:10px;border:1px solid var(--line);border-radius:8px}
+  .mail p{margin:0 0 8px}
+  .medal{width:170px;height:170px;margin:10px auto 6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd27a,#D86F00 70%);border:8px solid var(--navy);display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;box-shadow:0 6px 0 #0f2238}
+  .medal b{font-size:44px;line-height:1}.medal span{font-size:13px;font-weight:700;letter-spacing:.06em}
+  .mini{display:inline-flex;align-items:center;gap:8px;background:var(--greenbg);border:2px solid var(--green);color:var(--green);border-radius:999px;padding:6px 14px;font-weight:700;margin:4px 0 10px}
+  .prog{display:flex;gap:6px;justify-content:center;margin:10px 0}.prog i{width:30px;height:30px;border-radius:50%;background:var(--line);color:#fff;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}.prog i.done{background:var(--green)}
+  .namein{width:100%;font:inherit;font-size:22px;font-weight:700;text-align:center;padding:10px;border:2px dashed var(--navy);border-radius:10px;color:var(--navy)}
+  footer{max-width:640px;margin:0 auto;padding:4px 16px 30px;color:var(--grey);font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="series">REIHE E-MAIL-AKADEMIE A2</div><h1>Tests zum Üben</h1></header>
+<main id="app"></main>
+<footer>© Dezember 2026 Justyna Pikusa. Alle Rechte vorbehalten. · Teile der Texte wurden mit Unterstützung von KI erstellt und von der Autorin geprüft.</footer>
+<script>
+const DATA = {"tests": [{"ch": "0", "title": "Die Prüfung kennen", "minutes": 10, "next": "Kapitel 1", "items": [{"q": "Wie viele Themen bekommen Sie in der Prüfung?", "o": ["Drei Themen. Ich wähle zwei Themen.", "Zwei Themen. Ich wähle ein Thema.", "Ein Thema."], "a": 1}, {"q": "Wie lang ist Ihre E-Mail?", "o": ["etwa 50 Wörter", "etwa 20 Wörter", "etwa 150 Wörter"], "a": 0}, {"q": "Wie viel Zeit haben Sie?", "o": ["60 Minuten", "25 Minuten", "15 Minuten"], "a": 1}, {"q": "Wie viele Leitpunkte stehen in der Aufgabe?", "o": ["zwei", "drei", "fünf"], "a": 1}, {"q": "Ab wie vielen Punkten haben Sie die Prüfung bestanden?", "o": ["ab 10 Punkten", "ab 15 Punkten", "nur mit 20 Punkten"], "a": 0}, {"q": "Sie schreiben einen Satz aus der Aufgabe ab. Zählt er als Inhalt?", "o": ["Nein.", "Nur mit Komma.", "Ja."], "a": 0}, {"q": "Was machen Sie in den ersten 5 Minuten?", "o": ["Ich lese und plane.", "Ich kontrolliere die E-Mail.", "Ich schreibe den Gruß."], "a": 0}, {"q": "An wen schreiben Sie mit „Sie“?", "o": ["an meinen Bruder", "an meinen Vermieter Herrn Huber", "an meine Freundin Sara"], "a": 1}, {"q": "Welcher Gruß passt zu „Sehr geehrte Frau Novak,“?", "o": ["Tschüss!", "Mit freundlichen Grüßen, Ana Petrović", "Liebe Grüße, Ana"], "a": 1}, {"q": "Welcher Anfang ist richtig?", "o": ["Sehr geehrter Herr Huber, ich schreibe Ihnen …", "Sehr geehrter Herr Huber, ich schreibe ihnen …", "Sehr geehrter Herr Huber, Ich schreibe Ihnen …"], "a": 0}]}, {"ch": "1", "title": "So sieht eine gute E-Mail aus", "minutes": 10, "next": "Kapitel 2", "items": [{"q": "Welcher Teil kommt zuerst?", "o": ["der Gruß", "die Anrede", "der Schlusssatz"], "a": 1}, {"q": "Welcher Teil kommt nach der Anrede?", "o": ["der Gruß", "der Name", "die Einleitung: Warum schreibe ich?"], "a": 2}, {"q": "Welcher Teil kommt ganz am Ende?", "o": ["die Leitpunkte", "Gruß und Name", "die Einleitung"], "a": 1}, {"q": "Wie viele Sätze schreiben Sie zu jedem Leitpunkt?", "o": ["keinen Satz", "5 bis 6 Sätze", "1 bis 2 Sätze"], "a": 2}, {"q": "Welcher Teil ist das? „Vielen Dank für Ihr Verständnis.“", "o": ["der Schlusssatz", "die Einleitung", "die Anrede"], "a": 0}, {"q": "Welcher Teil ist das? „ich habe am Montag um 9 Uhr einen Termin bei Ihnen.“", "o": ["die Einleitung", "der Gruß", "der Schlusssatz"], "a": 0}, {"q": "Welcher Teil ist das? „Liebe Grüße, Tom“", "o": ["ein Leitpunkt", "Gruß und Name", "die Anrede"], "a": 1}, {"q": "Welcher Teil ist das? „Leider kann ich nicht kommen, weil ich krank bin.“", "o": ["ein Leitpunkt", "der Gruß", "die Anrede"], "a": 0}, {"q": "Welcher Satz ist eine gute Einleitung?", "o": ["Bis bald!", "ich schreibe Ihnen wegen meines Termins am Freitag.", "Mit freundlichen Grüßen."], "a": 1}, {"q": "Was fehlt in dieser E-Mail? „Liebe Anna, ich komme gern zu deiner Party. Ich bringe einen Kuchen mit. Bis Samstag!“", "o": ["ein Leitpunkt", "Gruß und Name", "die Anrede"], "a": 1}]}, {"ch": "2", "title": "Wer schreibt an wen?", "minutes": 15, "next": "Kapitel 3", "items": [{"q": "Lesen Sie die Aufgabe im Kasten. Wer schreibt die E-Mail?", "o": ["Frau Berger", "mein Kind", "ich"], "a": 2}, {"q": "An wen schreiben Sie?", "o": ["an den Arzt", "an eine Freundin", "an die Kursleiterin"], "a": 2}, {"q": "Was ist passiert?", "o": ["Mein Kind ist krank.", "Ich habe Geburtstag.", "Der Kurs ist zu Ende."], "a": 0}, {"q": "Was will ich? (Hauptabsicht)", "o": ["gratulieren", "einen Termin absagen", "mich beschweren"], "a": 1}, {"q": "Welche Anrede passt?", "o": ["Hallo Berger,", "Sehr geehrte Frau Berger,", "Lieber Herr Berger,"], "a": 1}, {"q": "Der Leitpunkt heißt „Neuer Termin?“. Welcher Satz ist mit eigenen Worten und hat ein Verb?", "o": ["Neuer Termin?", "Termin neu.", "Hätten Sie nächste Woche einen neuen Termin für mich?"], "a": 2}, {"q": "In der Aufgabe steht: „Sie haben Ihren Schlüssel verloren.“ Was schreiben Sie in der E-Mail?", "o": ["Sie haben Ihren Schlüssel verloren.", "Er hat seinen Schlüssel verloren.", "Ich habe meinen Schlüssel verloren."], "a": 2}, {"q": "Aufgabe: „Sie haben im Restaurant Ihre Jacke vergessen.“ Was will ich?", "o": ["nach einem vergessenen Gegenstand fragen", "etwas bestellen", "jemanden einladen"], "a": 0}, {"q": "Aufgabe: „Ihre Freundin Sara hat Ihnen ein Geschenk geschickt.“ Welcher Satz passt?", "o": ["Vielen Dank für Ihr Geschenk!", "Vielen Dank für dein Geschenk!", "Sie bedanken sich für das Geschenk."], "a": 1}, {"q": "Sie schreiben an Ihre Nachbarin Frau Lang. Sie oder du?", "o": ["du", "egal", "Sie"], "a": 2}]}, {"ch": "3", "title": "Was will ich schreiben?", "minutes": 10, "next": "Kapitel 4", "items": [{"q": "„Ich möchte meinen Vertrag beim Fitnessstudio beenden.“ Was ist die Absicht?", "o": ["etwas bestellen", "etwas kündigen", "gratulieren"], "a": 1}, {"q": "„Die Heizung in meiner Wohnung funktioniert nicht.“ Was ist die Absicht?", "o": ["eine Reparatur anfragen", "jemanden einladen", "Danke sagen"], "a": 0}, {"q": "„Ich kann am Dienstag nicht kommen. Geht auch Donnerstag?“ Was ist die Absicht?", "o": ["etwas reklamieren", "einen Termin verschieben", "sich bewerben"], "a": 1}, {"q": "„Die Schuhe sind nach einer Woche kaputt. Ich möchte neue Schuhe.“ Was ist die Absicht?", "o": ["sich anmelden", "eine Einladung annehmen", "etwas reklamieren"], "a": 2}, {"q": "„Ich komme sehr gern zu deiner Party!“ Was ist die Absicht?", "o": ["eine Einladung annehmen", "sich beschweren", "eine Einladung ablehnen"], "a": 0}, {"q": "Sie schreiben an das Magistratische Bezirksamt. Sie oder du?", "o": ["Sie", "du", "egal"], "a": 0}, {"q": "Sie schreiben an Ihren Bruder. Sie oder du?", "o": ["Sie", "du", "egal"], "a": 1}, {"q": "Welcher Gruß passt zu „Liebe Sara,“?", "o": ["Mit freundlichen Grüßen, Ana Petrović", "Viele Grüße, Ana", "Sehr geehrte Sara"], "a": 1}, {"q": "E-Mail-Puzzle: Welcher Teil kommt zuerst?", "o": ["Mit freundlichen Grüßen", "Sehr geehrte Damen und Herren,", "Vielen Dank!"], "a": 1}, {"q": "Was planen Sie, bevor Sie schreiben?", "o": ["Nur die Anrede.", "Meine Absicht und was ich zu jedem Leitpunkt schreibe.", "Nichts. Ich schreibe sofort."], "a": 1}]}, {"ch": "4", "title": "Richtige Sätze", "minutes": 15, "next": "Kapitel 5", "items": [{"q": "Welcher Satz ist richtig?", "o": ["Morgen ich kann nicht kommen.", "Morgen ich nicht kommen kann.", "Morgen kann ich nicht kommen."], "a": 2}, {"q": "Welcher Satz ist richtig?", "o": ["Ich komme nicht, weil bin ich krank.", "Ich komme nicht, weil ich krank bin.", "Ich komme nicht, weil ich bin krank."], "a": 1}, {"q": "Ich bin krank. ______ kann ich nicht kommen.", "o": ["Dass", "Deshalb", "Weil"], "a": 1}, {"q": "Wenn ich Zeit habe, ______ .", "o": ["komme ich gern", "gern ich komme", "ich komme gern"], "a": 0}, {"q": "Ich hoffe, ______ .", "o": ["dass Sie mir helfen können", "dass Sie können mir helfen", "dass können Sie mir helfen"], "a": 0}, {"q": "Ich ______ gestern zum Arzt gegangen.", "o": ["habe", "bin", "hat"], "a": 1}, {"q": "Ich ______ vor zwei Wochen ein Paket bestellt.", "o": ["ist", "bin", "habe"], "a": 2}, {"q": "Können Sie ______ bitte helfen?", "o": ["mich", "ich", "mir"], "a": 2}, {"q": "Ich warte ______ drei Wochen auf das Paket. (Es ist noch nicht da.)", "o": ["vor", "am", "seit"], "a": 2}, {"q": "Welcher Satz ist am höflichsten?", "o": ["Sie schicken mir die Rechnung.", "Schicken Sie mir die Rechnung!", "Könnten Sie mir bitte die Rechnung schicken?"], "a": 2}]}, {"ch": "5", "title": "Fehler finden", "minutes": 10, "next": "Kapitel 6", "items": [{"q": "Ich möchte wissen, ______ Sie noch einen Platz frei haben.", "o": ["ob", "wenn", "wann"], "a": 0}, {"q": "Können Sie mir sagen, ______ der Kurs beginnt?", "o": ["wenn", "ob", "wann"], "a": 2}, {"q": "______ Sie Zeit haben, rufen Sie mich bitte an.", "o": ["Ob", "Wenn", "Wann"], "a": 1}, {"q": "Welcher Satz ist richtig?", "o": ["ich habe eine Frage.", "Ich habe eine frage.", "Ich habe eine Frage."], "a": 2}, {"q": "Welcher Anfang ist richtig?", "o": ["Liebe Sara, Vielen Dank für deine Einladung.", "Liebe Sara vielen dank für deine Einladung.", "Liebe Sara, vielen Dank für deine Einladung."], "a": 2}, {"q": "Welcher Satz ist richtig?", "o": ["Sehr geehrte Frau Kaya, kannst du mir helfen?", "Sehr geehrte Frau Kaya, können Sie mir helfen?", "Sehr geehrte Frau Kaya, können sie mir helfen?"], "a": 1}, {"q": "Welche E-Mail bleibt bei „du“?", "o": ["Lieber Tom, kannst du mir helfen? Ich danke Ihnen.", "Lieber Tom, können Sie mir helfen? Ich danke dir.", "Lieber Tom, kannst du mir helfen? Ich danke dir."], "a": 2}, {"q": "Ist der Satz logisch? „Ich komme nicht, weil ich gesund bin.“", "o": ["Nein, nicht logisch.", "Man weiß es nicht.", "Ja, logisch."], "a": 0}, {"q": "Wie viele Punkte gibt es im Bewertungsbogen insgesamt?", "o": ["10", "20", "50"], "a": 1}, {"q": "Was prüfen Sie mit der Checkliste?", "o": ["Nur die Länge.", "Leitpunkte, Anrede, Sie/du, Verb, Großschreibung, Gruß.", "Nur die Wörter."], "a": 1}]}], "six": [{"name": "Thema A", "text": "Am Donnerstag haben Sie im Deutschkurs einen Test. An diesem Tag hat Ihre Tochter einen Arzttermin. Schreiben Sie an Ihre Kursleiterin Frau Wagner.", "points": ["Warum schreiben Sie?", "Was ist das Problem?", "Bitten Sie um einen anderen Termin."]}, {"name": "Thema B", "text": "Ihre Freundin Lena lädt Sie zum Grillen im Prater ein. Sie können nicht kommen. Schreiben Sie an Lena.", "points": ["Danken Sie für die Einladung.", "Warum kommen Sie nicht?", "Machen Sie einen Vorschlag für ein anderes Treffen."]}]};
+const MAILS = {
+  "Thema A": ["Sehr geehrte Frau Wagner,","ich schreibe Ihnen wegen des Tests am Donnerstag. Leider hat meine Tochter an diesem Tag um 10 Uhr einen Termin beim Arzt. Ich muss mitgehen, weil sie erst sechs Jahre alt ist. Wäre es möglich, dass ich den Test an einem anderen Tag schreibe?","Vielen Dank für Ihr Verständnis.","Mit freundlichen Grüßen","Ana Petrović"],
+  "Thema B": ["Liebe Lena,","vielen Dank für deine Einladung zum Grillen im Prater! Ich habe mich sehr gefreut. Leider kann ich nicht kommen, weil meine Eltern an diesem Tag zu Besuch kommen. Hast du nächste Woche Zeit? Wir können am Sonntag zusammen Kaffee trinken.","Ich freue mich auf dich!","Liebe Grüße","Ana"]
+};
+const CONTEXT2 = "Sie haben am Freitag einen Termin bei Ihrer Kursleiterin Frau Berger. Ihr Kind ist krank. Sie können nicht kommen. Schreiben Sie eine E-Mail: – Entschuldigen Sie sich. – Warum kommen Sie nicht? – Neuer Termin?";
+const CHECK = ["Ich habe zu allen drei Punkten geschrieben.","Die Anrede passt (Sie oder du).","Nach der Anrede schreibe ich klein weiter.","Ich bleibe bei „Sie“ oder bei „du“.","Jeder Satz hat ein Verb. Nach „weil“ und „dass“ steht das Verb am Ende.","Nomen schreibe ich groß.","Gruß und Name stehen am Ende.","Meine E-Mail hat etwa 50 Wörter."];
+const KEY = "emailakademie-a2-tests";
+// Hier die Dienst-E-Mail-Adresse der Kursleitung eintragen (leer = Teilnehmende tippen die Adresse selbst ein):
+const TEACHER = "";
+function mail(subject, body){
+  const href = 'mailto:' + TEACHER + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  let box = document.getElementById('send');
+  if(!box){ box = document.createElement('div'); box.id = 'send'; box.className = 'card'; app.appendChild(box); }
+  box.innerHTML = `<span class="pill p-blue">ABGEBEN</span>${TEACHER ? '<p style="margin:8px 0 0"><b>An:</b> ' + esc(TEACHER) + '</p>' : ''}
+    <p style="margin:8px 0">So schicken Sie das an Ihre Kursleitung:</p>
+    <a class="main" style="text-align:center;text-decoration:none" href="${href}">✉ E-Mail-App öffnen</a>
+    ${navigator.share ? '<button class="sec" onclick="shareText()">Mit anderer App senden (Gmail, Outlook …)</button>' : ''}
+    <p style="font-size:15px;color:var(--grey);margin:12px 0 6px">Geht nicht? Dann kopieren Sie den Text und schicken Sie ihn per E-Mail an Ihre Kursleitung${TEACHER ? ' (' + esc(TEACHER) + ')' : ''}.</p>
+    <textarea id="sendtxt" readonly style="min-height:150px">${esc('Betreff: ' + subject + '\n\n' + body)}</textarea>
+    <button class="sec" onclick="copyText()">Text kopieren</button><p id="copied" style="font-weight:700;color:var(--green);margin:8px 0 0"></p>`;
+  box.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function shareText(){
+  const ta = document.getElementById('sendtxt');
+  try { navigator.share({ title: 'Abgabe für die Kursleitung', text: (TEACHER ? 'An: ' + TEACHER + '\n' : '') + ta.value }).catch(() => {}); } catch(e) {}
+}
+function copyText(){
+  const ta = document.getElementById('sendtxt'), msg = document.getElementById('copied');
+  const done = () => { msg.textContent = 'Kopiert! Fügen Sie den Text in Ihre E-Mail ein.'; };
+  try { navigator.clipboard.writeText(ta.value).then(done, () => { ta.select(); document.execCommand('copy'); done(); }); }
+  catch(e){ ta.removeAttribute('readonly'); ta.select(); try{ document.execCommand('copy'); done(); }catch(_){ msg.textContent = 'Bitte den Text lange drücken und „Kopieren“ wählen.'; } }
+}
+const app = document.getElementById('app');
+let state = {view:'home'}, timerId = null;
+
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+function save(s){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
+function esc(t){ return String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function go(v){ if(timerId){clearInterval(timerId);timerId=null;} state = v; render(); window.scrollTo(0,0); }
+
+function doneList(){ const b = load(); return DATA.tests.map(t => (b[t.ch]||0) >= 8).concat([!!b['6']]); }
+function today(){ const d = new Date(); return d.toLocaleDateString('de-AT',{day:'2-digit',month:'2-digit',year:'numeric'}) + ', ' + d.toLocaleTimeString('de-AT',{hour:'2-digit',minute:'2-digit'}); }
+function progress(){ const dl = doneList(); return `<div class="prog">${dl.map((d,i)=>`<i class="${d?'done':''}">${d?'✓':i}</i>`).join('')}</div>`; }
+function home(){
+  const best = load();
+  const dl = doneList(), nd = dl.filter(Boolean).length;
+  let top = `<div class="card" style="text-align:center"><b>Geschafft: ${nd} von ${dl.length} Tests</b>${progress()}` +
+    `<button class="main" onclick="go({view:'badge'})">🏅 Mein Abzeichen${nd===dl.length?' – fertig!':''}</button>` +
+    (nd===dl.length ? '' : `<small style="color:var(--grey);display:block;margin-top:8px">Ein Test ist geschafft ab 8 Punkten. Kapitel 6: E-Mail schreiben und Muster ansehen.</small>`) + `</div>`;
+  let h = top + `<div class="note"><b>So geht's:</b> Wählen Sie einen Test. Tippen Sie auf eine Antwort. Sie sehen sofort, ob sie richtig ist.<br><small>Kein Login. Es werden keine Daten gesendet. Ihre Punkte bleiben nur auf diesem Handy.</small></div><div style="height:14px"></div>`;
+  DATA.tests.forEach((t,i) => {
+    const b = best[t.ch];
+    const sc = b===undefined ? '' : `<span class="score ${b>=8?'ok':''}">${b} / ${t.items.length}</span>`;
+    h += `<button class="chap" onclick="go({view:'quiz',i:${i},n:0,pts:0,ans:null})"><span class="num">${t.ch}</span><span class="t"><b>Kapitel ${t.ch}: ${esc(t.title)}</b><small>${t.items.length} Fragen · etwa ${t.minutes} Minuten</small></span>${sc}</button>`;
+  });
+  const b6 = best['6'];
+  h += `<button class="chap" onclick="go({view:'six'})"><span class="num" style="background:var(--orange)">6</span><span class="t"><b>Kapitel 6: Prüfung üben</b><small>Eine E-Mail schreiben · 25 Minuten</small></span>${b6?'<span class="score ok">✓</span>':''}</button>`;
+  h += `<div style="text-align:center;margin-top:8px"><button class="link" onclick="if(confirm('Alle Punkte auf diesem Handy löschen?')){try{localStorage.removeItem(KEY)}catch(e){};go({view:'home'})}">Punkte löschen</button></div>`;
+  return h;
+}
+
+function quiz(){
+  const t = DATA.tests[state.i], it = t.items[state.n], total = t.items.length;
+  let h = `<div class="top"><button class="link" onclick="go({view:'home'})">← Übersicht</button><span>Frage ${state.n+1} von ${total}</span></div>
+  <div class="bar"><i style="width:${(state.n)/total*100}%"></i></div><div class="card">
+  <span class="pill p-green">✎ TEST · Kapitel ${t.ch}</span>`;
+  if(t.ch==='2' && state.n<6) h += `<div class="task"><b>Die Aufgabe:</b> ${esc(CONTEXT2)}</div>`;
+  h += `<div class="q">${esc(it.q)}</div>`;
+  it.o.forEach((o,k) => {
+    let cls = '';
+    if(state.ans!==null){ if(k===it.a) cls='right'; else if(k===state.ans) cls='wrong'; }
+    h += `<button class="opt ${cls}" ${state.ans!==null?'disabled':''} onclick="answer(${k})"><span class="l">${'abc'[k]})</span>${esc(o)}</button>`;
+  });
+  if(state.ans!==null){
+    const ok = state.ans===it.a;
+    h += `<div class="fb ${ok?'ok':'no'}">${ok?'Richtig! 1 Punkt.':'Leider falsch. Richtig ist: '+'abc'[it.a]+') '+esc(it.o[it.a])}</div>`;
+    h += `<button class="main" onclick="next()">${state.n+1<total?'Weiter':'Ergebnis ansehen'}</button>`;
+  }
+  return h + `</div>`;
+}
+function answer(k){ const it = DATA.tests[state.i].items[state.n]; state.ans = k; if(k===it.a) state.pts++; else (state.wrong=state.wrong||[]).push(state.n+1); render(); }
+function next(){
+  const t = DATA.tests[state.i];
+  if(state.n+1 < t.items.length){ state.n++; state.ans=null; render(); window.scrollTo(0,0); }
+  else { const b = load(); b[t.ch] = Math.max(b[t.ch]||0, state.pts); save(b); go({view:'result', i:state.i, pts:state.pts, wrong:state.wrong||[]}); }
+}
+function result(){
+  const t = DATA.tests[state.i], total = t.items.length, ok = state.pts >= 8;
+  return `<div class="card" style="text-align:center"><span class="pill ${ok?'p-green':'p-orange'}">Kapitel ${t.ch}</span>
+  <div class="big">${state.pts} / ${total}</div>
+  ${ok ? `<div class="mini">✓ Kapitel ${t.ch} geschafft · ${today()}</div>` : ''}
+  <p>${ok ? `<b>Super!</b> Weiter mit ${esc(t.next)}.` : `<b>Weniger als 8 Punkte.</b> Lesen Sie Kapitel ${t.ch} im Buch noch einmal. Machen Sie dann den Test noch einmal.`}</p>
+  <button class="main" onclick="sendResult()">✉ Ergebnis an die Kursleitung schicken</button>
+  <button class="sec" onclick="go({view:'quiz',i:${state.i},n:0,pts:0,ans:null})">Test noch einmal machen</button>
+  <button class="sec" onclick="go({view:'home'})">Zur Übersicht</button></div>`;
+}
+
+function sendResult(){
+  const t = DATA.tests[state.i];
+  mail('Test Kapitel ' + t.ch + ' – Ergebnis',
+    'Name: \n\nTest: Kapitel ' + t.ch + ' – ' + t.title + '\nPunkte: ' + state.pts + ' von ' + t.items.length +
+    '\nFalsche Fragen: ' + (state.wrong.length ? state.wrong.join(', ') : 'keine') + '\n');
+}
+function sendText(){
+  const ta = document.getElementById('ta'); const txt = ta ? ta.value.trim() : '';
+  mail('Kapitel 6 – meine E-Mail', 'Name: \nThema (A oder B): \n\n' + (txt || '(Ich schicke ein Foto von meinem Heft im Anhang.)') + '\n');
+}
+function six(){
+  let h = `<div class="top"><button class="link" onclick="go({view:'home'})">← Übersicht</button><span>Kapitel 6</span></div><div class="card">
+  <span class="pill p-green">✎ PRÜFUNG ÜBEN</span>
+  <p>Wählen Sie <b>ein</b> Thema. Schreiben Sie etwa <b>50 Wörter</b> in Ihr Heft. Schreiben Sie zu allen drei Punkten. Sie haben <b>25 Minuten</b>.</p>`;
+  DATA.six.forEach(s => { h += `<div class="task"><b>${esc(s.name)}</b><br>${esc(s.text)}<ul style="margin:6px 0 0;padding-left:20px">${s.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`; });
+  h += `<div class="timer" id="tm">25:00</div><button class="main" id="tb" onclick="startTimer()">Timer starten (25 Minuten)</button>
+  <details style="margin-top:12px"><summary style="cursor:pointer;color:var(--navy);font-weight:700">Ohne Heft? Hier am Handy schreiben</summary>
+  <p style="font-size:15px;color:var(--grey)">Der Text wird nicht gespeichert und nicht gesendet.</p><textarea id="ta" oninput="wc()"></textarea><div id="wc" style="font-size:15px;color:var(--grey)">0 Wörter</div></details>
+  <button class="sec" onclick="go({view:'check'})">Fertig – jetzt kontrollieren</button>
+  <button class="sec" onclick="sendText()">✉ Meine E-Mail an die Kursleitung schicken</button>
+  <p style="font-size:14px;color:var(--grey)">Im Heft geschrieben? Tippen Sie auf den Knopf und hängen Sie ein Foto von der Heftseite an.</p></div>`;
+  return h;
+}
+function wc(){ const n = (document.getElementById('ta').value.trim().match(/\S+/g)||[]).length; document.getElementById('wc').textContent = n + ' Wörter'; }
+function startTimer(){
+  let s = 25*60; const el = document.getElementById('tm'), b = document.getElementById('tb');
+  b.textContent = 'Timer läuft …'; b.disabled = true;
+  timerId = setInterval(() => { s--; el.textContent = String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+    if(s<=0){ clearInterval(timerId); timerId=null; el.textContent='Zeit ist um!'; el.style.color='var(--red)'; } }, 1000);
+}
+function check(){
+  let h = `<div class="top"><button class="link" onclick="go({view:'six'})">← Zurück</button><span>Kapitel 6</span></div><div class="card">
+  <span class="pill p-blue">CHECKLISTE</span><p>Lesen Sie Ihre E-Mail. Haken Sie ab, was stimmt.</p><div class="check">`;
+  CHECK.forEach((c,i) => { h += `<label><input type="checkbox" onchange="cnt()">${esc(c)}</label>`; });
+  h += `</div><p id="cc" style="font-weight:700;color:var(--navy)">0 von ${CHECK.length} Punkten erfüllt</p>
+  <button class="main" onclick="go({view:'model'})">Muster-E-Mails ansehen</button></div>`;
+  return h;
+}
+function cnt(){ const n = document.querySelectorAll('.check input:checked').length; document.getElementById('cc').textContent = n+' von '+CHECK.length+' Punkten erfüllt'; }
+function model(){
+  const b = load(); b['6'] = 1; save(b);
+  let h = `<div class="top"><button class="link" onclick="go({view:'home'})">← Übersicht</button><span>Kapitel 6</span></div>`;
+  Object.keys(MAILS).forEach(k => { h += `<div class="card mail"><span class="pill p-orange">MUSTER · ${esc(k)}</span><div style="height:8px"></div>${MAILS[k].map(p=>`<p>${esc(p)}</p>`).join('')}</div>`; });
+  h += `<div class="note">Ihre E-Mail darf anders sein. Wichtig: alle drei Punkte, Anrede und Gruß passen, Sie oder du richtig.</div>
+  <button class="sec" onclick="go({view:'home'})">Zur Übersicht</button>`;
+  return h;
+}
+function badge(){
+  const b = load(), name = b.name || '', dl = doneList(), nd = dl.filter(Boolean).length;
+  if(nd < dl.length){
+    const list = DATA.tests.map((t,i) => `<tr><td style="padding:4px 8px;text-align:left">Kapitel ${t.ch}: ${esc(t.title)}</td><td style="padding:4px 8px;text-align:right;font-weight:700;white-space:nowrap;color:${dl[i]?'var(--green)':'var(--grey)'}">${dl[i]?'✓ '+b[t.ch]+' / '+t.items.length:'noch offen'}</td></tr>`).join('')
+      + `<tr><td style="padding:4px 8px;text-align:left">Kapitel 6: Prüfung üben</td><td style="padding:4px 8px;text-align:right;font-weight:700;color:${dl[6]?'var(--green)':'var(--grey)'}">${dl[6]?'✓':'noch offen'}</td></tr>`;
+    return `<div class="top"><button class="link" onclick="go({view:'home'})">← Übersicht</button><span></span></div>
+    <div class="card" style="text-align:center">
+      <div class="medal" style="background:#c9d1dc;border-color:#9aa5b4;box-shadow:0 6px 0 #7d8796"><b>A2</b><span>E-MAIL-PROFI</span></div>
+      <div style="font-size:22px;font-weight:700;color:var(--navy);margin:6px 0">Noch ${dl.length-nd} von ${dl.length} Tests</div>
+      ${progress()}
+      <table style="width:100%;margin:12px 0;font-size:16px;border-collapse:collapse">${list}</table>
+      <div class="note" style="text-align:left">Wenn alle Tests geschafft sind, wird Ihre Medaille bunt. Dann können Sie das Abzeichen herunterladen.</div>
+    </div>`;
+  }
+  let rows = DATA.tests.map(t => `<tr><td style="padding:4px 8px;text-align:left">Kapitel ${t.ch}: ${esc(t.title)}</td><td style="padding:4px 8px;text-align:right;font-weight:700;color:var(--green);white-space:nowrap">${b[t.ch]} / ${t.items.length}</td></tr>`).join('');
+  rows += `<tr><td style="padding:4px 8px;text-align:left">Kapitel 6: Prüfung üben</td><td style="padding:4px 8px;text-align:right;font-weight:700;color:var(--green)">✓</td></tr>`;
+  return `<div class="top"><button class="link" onclick="go({view:'home'})">← Übersicht</button><span></span></div>
+  <div class="card" style="text-align:center">
+    <div class="series" style="font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--grey)">REIHE E-MAIL-AKADEMIE A2</div>
+    <div class="medal"><b>A2</b><span>E-MAIL-PROFI</span></div>
+    <div style="font-size:24px;font-weight:700;color:var(--navy);margin:6px 0">Alle Tests geschafft!</div>
+    <input class="namein" placeholder="Ihr Name" value="${esc(name)}" oninput="const x=load();x.name=this.value;save(x)">
+    <table style="width:100%;margin:12px 0;font-size:16px;border-collapse:collapse">${rows}</table>
+    <div class="mini">🏅 ${today()}</div>
+    <button class="main" onclick="downloadBadge()">⬇ Abzeichen herunterladen</button>
+    <div id="dl"></div>
+    <div class="note" style="text-align:left;margin-top:10px"><b>Jetzt:</b> Schreiben Sie Ihren Namen oben hinein. Laden Sie das Abzeichen herunter oder machen Sie einen Screenshot. Zeigen Sie es Ihrer Kursleitung.</div>
+  </div>`;
+}
+function badgeCanvas(){
+  const b = load(), W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'), F = 'Arial, Helvetica, sans-serif';
+  x.fillStyle = '#ffffff'; x.fillRect(0,0,W,H);
+  x.fillStyle = '#1B3556'; x.fillRect(0,0,W,120);
+  x.fillStyle = '#ffffff'; x.font = 'bold 34px ' + F; x.textAlign = 'center'; x.fillText('REIHE E-MAIL-AKADEMIE A2', W/2, 75);
+  const cx = W/2, cy = 330, r = 170;
+  x.beginPath(); x.arc(cx, cy+14, r+16, 0, 2*Math.PI); x.fillStyle = '#0f2238'; x.fill();
+  x.beginPath(); x.arc(cx, cy, r+16, 0, 2*Math.PI); x.fillStyle = '#1B3556'; x.fill();
+  const g = x.createRadialGradient(cx-60, cy-60, 20, cx, cy, r); g.addColorStop(0,'#ffd27a'); g.addColorStop(1,'#D86F00');
+  x.beginPath(); x.arc(cx, cy, r, 0, 2*Math.PI); x.fillStyle = g; x.fill();
+  x.fillStyle = '#ffffff'; x.font = 'bold 120px ' + F; x.fillText('A2', cx, cy+30);
+  x.font = 'bold 32px ' + F; x.fillText('E-MAIL-PROFI', cx, cy+85);
+  x.fillStyle = '#1B3556'; x.font = 'bold 60px ' + F; x.fillText('Alle Tests geschafft!', W/2, 620);
+  x.font = 'bold 56px ' + F; x.fillStyle = '#D86F00'; x.fillText(b.name ? b.name : '__________________', W/2, 710);
+  x.textAlign = 'left'; x.font = '36px ' + F; let y = 800;
+  DATA.tests.forEach(t => { x.fillStyle = '#1d2433'; x.fillText('Kapitel ' + t.ch + ': ' + t.title, 120, y); x.textAlign = 'right'; x.fillStyle = '#2E7D32'; x.font = 'bold 36px ' + F; x.fillText((b[t.ch]||0) + ' / ' + t.items.length, W-120, y); x.textAlign = 'left'; x.font = '36px ' + F; y += 58; });
+  x.fillStyle = '#1d2433'; x.fillText('Kapitel 6: Prüfung üben', 120, y); x.textAlign = 'right'; x.fillStyle = '#2E7D32'; x.font = 'bold 36px ' + F; x.fillText('✓', W-120, y);
+  x.textAlign = 'center'; x.fillStyle = '#2E7D32'; x.font = 'bold 40px ' + F; x.fillText(today(), W/2, y + 100);
+  x.fillStyle = '#5A6577'; x.font = '26px ' + F; x.fillText('E-Mail-Akademie A2 · © Dezember 2026 Justyna Pikusa', W/2, H-50);
+  return c;
+}
+function downloadBadge(){
+  const c = badgeCanvas(), url = c.toDataURL('image/png'), name = 'Abzeichen-E-Mail-Akademie-A2.png', box = document.getElementById('dl');
+  box.innerHTML = `<img src="${url}" alt="Abzeichen" style="width:100%;border:1px solid var(--line);border-radius:10px;margin-top:12px">
+    <p style="font-size:15px;color:var(--grey)">Falls kein Download startet: Bild lange drücken und „Bild sichern“ wählen.</p>`;
+  try {
+    c.toBlob(bl => {
+      const f = new File([bl], name, {type:'image/png'});
+      if (navigator.canShare && navigator.canShare({files:[f]})) { navigator.share({files:[f], title:'Mein Abzeichen'}).catch(()=>{}); return; }
+      const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    }, 'image/png');
+  } catch(e) {}
+}
+function render(){
+  const v = state.view;
+  app.innerHTML = v==='home'?home():v==='quiz'?quiz():v==='result'?result():v==='six'?six():v==='check'?check():v==='badge'?badge():model();
+}
+render();
+</script>
+</body>
+</html>
